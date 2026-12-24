@@ -2,12 +2,14 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
 import { Logo } from "@/components/ui/Logo";
 import { Icon } from "@/components/ui/Icon";
 import { automationNavigation } from "@/data/automation";
 import type { IconName } from "@/lib/icons";
+
+const useIsomorphicLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 export interface NavLinkItem {
   title: string;
@@ -37,15 +39,17 @@ const primaryLinks: { label: string; href: string; menu?: MenuKey }[] = [
 export function Header({ services, solutions }: Props) {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
+  const [hydrated, setHydrated] = useState(false);
   const [openMenu, setOpenMenu] = useState<MenuKey | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileSection, setMobileSection] = useState<MenuKey | null>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const navRef = useRef<HTMLElement>(null);
 
-  useEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
     onScroll();
+    setHydrated(true);
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
@@ -122,8 +126,10 @@ export function Header({ services, solutions }: Props) {
         mobileOpen
           ? "border-b border-slate-200/70 bg-white"
           : solid
-            ? "border-b border-slate-200/70 bg-white/90 shadow-[0_8px_30px_-12px_rgb(15_23_42/0.18)] backdrop-blur-xl"
-            : "bg-transparent"
+            ? "border-b border-slate-200/70 bg-white shadow-[0_8px_30px_-12px_rgb(15_23_42/0.18)]"
+            : hydrated
+              ? "bg-transparent"
+              : "bg-navy"
       }`}
     >
       <a
