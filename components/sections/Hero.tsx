@@ -14,10 +14,10 @@ export function Hero() {
         <div className="animate-fade-up">
           <p className="inline-flex items-center gap-2.5 rounded-full border border-sky/25 bg-sky/10 px-4 py-1.5 text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-sky">
             <span className="h-1.5 w-1.5 animate-pulse-soft rounded-full bg-sky" aria-hidden="true" />
-            Your Partner in Digital Innovation
+            Technology Tailored to Your Business
           </p>
           <h1 className="mt-7 text-[2.6rem] font-extrabold leading-[1.06] sm:text-6xl lg:text-[4.1rem]">
-            Software Development Company <span className="text-gradient">in Pune.</span>
+            Custom Software &amp; AI Solutions <span className="text-gradient">for Growing Businesses.</span>
           </h1>
           <p className="mt-7 max-w-xl text-lg leading-relaxed text-slate-300">
             Emergence IT Solutions builds websites, custom software, SaaS products, ERP and CRM systems, and AI automation for businesses in
