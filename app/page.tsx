@@ -23,9 +23,15 @@ import { company } from "@/config/company";
 import { absoluteUrl, faqJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: { absolute: `${company.name} | Software Development Company in Pune, India` },
-  description:
-    "Emergence IT Solutions is a software development and IT solutions company in Pune building websites, custom software, SaaS, ERP, CRM, AI and automation.",
+  title: { absolute: `Software Development Company in ${company.location.city} | ${company.name}` },
+  description: company.description,
+  keywords: [
+    "software development company in Pune",
+    "custom software development Pune",
+    "website development company Pune",
+    "ERP and CRM development Pune",
+    "AI automation services India",
+  ],
   alternates: { canonical: absoluteUrl("/") },
 };
 

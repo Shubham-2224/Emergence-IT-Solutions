@@ -23,18 +23,18 @@ export default function PrivacyPage() {
 
           <h2>1. Information collected by this website</h2>
           <p>
-            This website is a static website. It has no user accounts, no database and no server-side form processing. The enquiry form runs
-            entirely in your browser: it formats the details you enter into a message, which you can then choose to send to us through WhatsApp
-            or your email application. The website itself does not store, transmit or save the information you type into the form, and it does
-            not use browser local storage for form data.
+            This website is a static website. It has no user accounts, no database and no server-side form processing. The project enquiry and
+            AI & Automation consultation forms run entirely in your browser: they format the details you enter into a message, which you can
+            choose to send through WhatsApp or your email application. The website itself does not store, transmit or save the information you
+            type into the forms, and it does not use browser local storage for form data.
           </p>
 
           <h2>2. Information you send to us</h2>
           <p>When you choose to send an enquiry via WhatsApp or email, we receive the information included in that message, such as:</p>
           <ul>
             <li>your name, company name, email address and phone number;</li>
-            <li>the service you are interested in and your estimated budget;</li>
-            <li>your project description and any other details you choose to share.</li>
+            <li>the service or industry you are interested in and your estimated budget;</li>
+            <li>your project or process description, current applications and any other details you choose to share.</li>
           </ul>
           <p>
             Messages sent through WhatsApp or email are also handled by those providers under their own privacy policies. We use this information

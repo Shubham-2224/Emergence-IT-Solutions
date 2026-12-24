@@ -20,7 +20,7 @@ export const company = {
   tagline: "Innovate. Build. Transform.",
   founder: "Shubham Desai",
   description:
-    "Emergence IT Solutions is a software development company in Pune, India, building websites, custom software, SaaS applications, ERP and CRM systems, AI solutions and business automation.",
+    "Emergence IT Solutions is a software development company in Pune, building websites, custom software, ERP/CRM systems, SaaS and AI automation for businesses across India.",
 
   /** Public website URL — used for canonical links, sitemap and social previews. */
   siteUrl: (process.env.NEXT_PUBLIC_SITE_URL || "https://emergence-it-solutions.vercel.app").replace(/\/+$/, ""),
@@ -36,7 +36,7 @@ export const company = {
 
   contact: {
     /** e.g. "hello@yourdomain.com" */
-    email: "",
+    email: "emergenceitsolutions@gmail.com",
     /** e.g. "+91 98765 43210" */
     phone: "",
     /** WhatsApp number with country code, e.g. "+91 98765 43210" */

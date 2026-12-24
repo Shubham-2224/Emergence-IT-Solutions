@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
 import { Logo } from "@/components/ui/Logo";
 import { Icon } from "@/components/ui/Icon";
+import { automationNavigation } from "@/data/automation";
 import type { IconName } from "@/lib/icons";
 
 export interface NavLinkItem {
@@ -19,13 +20,14 @@ interface Props {
   solutions: NavLinkItem[];
 }
 
-type MenuKey = "services" | "solutions";
+type MenuKey = "services" | "solutions" | "automation";
 
 const primaryLinks: { label: string; href: string; menu?: MenuKey }[] = [
   { label: "Home", href: "/" },
   { label: "About Us", href: "/about/" },
   { label: "Services", href: "/services/", menu: "services" },
   { label: "Solutions", href: "/solutions/", menu: "solutions" },
+  { label: "AI & Automation", href: "/automation/", menu: "automation" },
   { label: "Industries", href: "/industries/" },
   { label: "Technologies", href: "/technologies/" },
   { label: "Portfolio", href: "/portfolio/" },
@@ -104,6 +106,12 @@ export function Header({ services, solutions }: Props) {
       blurb: "Customizable management software developed around your workflows.",
       all: "/solutions/",
     },
+    automation: {
+      items: automationNavigation,
+      title: "AI & Automation",
+      blurb: "Practical automation and AI workflows designed around your existing systems.",
+      all: "/automation/",
+    },
   };
 
   return (
@@ -127,10 +135,10 @@ export function Header({ services, solutions }: Props) {
       <nav ref={navRef} className="container-x relative flex h-[4.5rem] items-center justify-between gap-6" aria-label="Main navigation">
         <Logo dark={!solid} />
 
-        <ul className="hidden items-center gap-0.5 xl:flex">
+        <ul className="hidden items-center gap-0 xl:flex">
           {primaryLinks.map((link) => {
             const active = isActive(link.href);
-            const base = `relative inline-flex items-center gap-1 rounded-lg px-3 py-2 text-[0.92rem] font-medium transition-colors ${
+            const base = `relative inline-flex items-center gap-1 rounded-lg px-2 py-2 text-[0.82rem] font-medium transition-colors ${
               solid ? (active ? "text-electric" : "text-slate-700 hover:text-electric") : active ? "text-white" : "text-slate-300 hover:text-white"
             }`;
             if (!link.menu) {

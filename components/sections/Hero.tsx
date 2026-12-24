@@ -17,11 +17,11 @@ export function Hero() {
             Your Partner in Digital Innovation
           </p>
           <h1 className="mt-7 text-[2.6rem] font-extrabold leading-[1.06] sm:text-6xl lg:text-[4.1rem]">
-            Building Smart Software for a <span className="text-gradient">Smarter Future.</span>
+            Software Development Company <span className="text-gradient">in Pune.</span>
           </h1>
           <p className="mt-7 max-w-xl text-lg leading-relaxed text-slate-300">
-            Emergence IT Solutions helps businesses grow through professional websites, customized software, intelligent automation, SaaS
-            applications and enterprise management solutions.
+            Emergence IT Solutions builds websites, custom software, SaaS products, ERP and CRM systems, and AI automation for businesses in
+            Pune and across India.
           </p>
           <div className="mt-10 flex flex-col gap-4 sm:flex-row">
             <ButtonLink href="/contact/#enquiry" arrow>
