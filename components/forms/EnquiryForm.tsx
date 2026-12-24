@@ -119,8 +119,13 @@ export function EnquiryForm({ companyName, serviceOptions, solutionOptions, what
       formRef.current?.querySelector<HTMLElement>(`[name="${firstInvalid}"]`)?.focus();
       return;
     }
-    setMessage(buildMessage(values, companyName, isDemo));
+    const preparedMessage = buildMessage(values, companyName, isDemo);
+    setMessage(preparedMessage);
     setCopied(false);
+    if (whatsappDigits) {
+      window.location.assign(`https://wa.me/${whatsappDigits}?text=${encodeURIComponent(preparedMessage)}`);
+      return;
+    }
     requestAnimationFrame(() => previewRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
   };
 
@@ -249,7 +254,7 @@ export function EnquiryForm({ companyName, serviceOptions, solutionOptions, what
             className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-electric px-6 py-4 text-sm font-semibold text-white shadow-[0_10px_30px_-10px_rgb(37_99_235/0.7)] transition hover:bg-electric-600 sm:w-auto"
           >
             <FileText className="h-4 w-4" aria-hidden="true" />
-            Prepare My Enquiry
+            {whatsappDigits ? "Continue to WhatsApp" : "Prepare My Enquiry"}
           </button>
           <p className="mt-3 text-xs leading-relaxed text-slate-500">
             Your details are not stored on this website. They are only used to prepare a message that you choose to send to us.

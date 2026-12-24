@@ -40,7 +40,7 @@ export const company = {
     /** e.g. "+91 98765 43210" */
     phone: "",
     /** WhatsApp number with country code, e.g. "+91 98765 43210" */
-    whatsapp: "",
+    whatsapp: "+91 73504 29987",
     /** Shown on the contact page, e.g. "Monday – Saturday, 10:00 AM – 7:00 PM IST". Leave empty to hide. */
     hours: "",
   },

@@ -77,7 +77,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <main id="main">{children}</main>
           <Footer />
           <FloatingContact
-            whatsappHref={whatsappLink(`Hello ${company.name}, I would like to discuss a project.`)}
+            whatsappHref={whatsappLink(`Hello ${company.name}, I would like to make an enquiry about your services.`)}
             phoneHref={contactChannels.phoneHref}
             emailHref={mailtoLink(`Project enquiry for ${company.name}`)}
             whatsappIconPath={brandLogos.whatsapp.path}

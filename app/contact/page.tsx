@@ -77,8 +77,12 @@ export default function ContactPage() {
               <ol className="mt-5 space-y-4 text-sm text-slate-700">
                 {[
                   "Fill in the form with your project details.",
-                  "We prepare a formatted enquiry message for you to review.",
-                  `Send it to us via ${[contactChannels.whatsapp && "WhatsApp", contactChannels.email && "email"].filter(Boolean).join(" or ") || "the contact options shown"}. Your enquiry is only complete once you press send.`,
+                  contactChannels.whatsapp
+                    ? "Submitting the form opens WhatsApp with your details formatted as an enquiry."
+                    : "Submitting the form prepares a formatted enquiry message for you to review.",
+                  contactChannels.whatsapp
+                    ? "Review the message in WhatsApp and press Send to complete your enquiry."
+                    : `Send it to us via ${contactChannels.email ? "email" : "the contact options shown"}. Your enquiry is only complete once you press send.`,
                   "We reply to discuss your requirements and next steps.",
                 ].map((s, i) => (
                   <li key={s} className="flex gap-3">
